@@ -1,0 +1,89 @@
+<html>
+<head>
+	<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<script src="https://telegram.org/js/telegram-web-app.js"></script>
+	<link type="text/css" href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <header>
+    </header>
+    <main>
+		<form action="/index" method="post" class="form-contact">
+			<p><input type="hidden" id="init_data" name="init_data"></p>
+			<script>
+				var telegram = window.Telegram.WebApp.initData;
+				document.getElementById("init_data").value = telegram;
+			</script>
+			<script>
+				let tg = window.Telegram.WebApp;
+				tg.MainButton.text = "Оформить";
+				tg.MainButton.show();
+
+				let form   = document.querySelector('form');
+
+				Telegram.WebApp.onEvent('mainButtonClicked', function(){
+					document.getElementById('primaryButton').click()
+					form.submit();
+				});
+
+				tg.enableClosingConfirmation()
+			</script>
+			<div class="text">
+				<p><input class="button_free_time" type="submit" name="submit_button" value="&#128358;"
+						  style="font-size: 45px;"/>
+				<p>Ваш баланс: {{balance}}&#8381;</p>
+				<label for="selectID">Категория<br>компьютера</label><br>
+				<select name="category" id="selectID">
+					<option>{{name_category}}</option>
+					{% for m in category %}
+						{% if m!=name_category %}
+							<option>{{m}}</option>
+						{% endif %}
+					{% endfor %}
+				</select>
+				<p>
+					<label for="daten">Время<br>начала</label>
+					<br>
+					<input type="date" id="daten" name="daten" value="{{daten}}"/>
+					<input class="time" id="numbern" type="number" name="timen" min="0" max="23" placeholder=" --"
+						   value="{{timen}}" onkeypress='return event.charCode >= 48 && event.charCode <= 57'/>:00
+					<script>
+						document.getElementById('numbern').oninput = function () {
+						  if (this.value.length > 2) this.value = this.value.substr(0, 2);
+						}
+					</script>
+				</p>
+				<p>
+					<label for="datek">Время<br>окончания</label>
+					<br>
+					<input type="date" id="datek" name="datek" value="{{datek}}"/>
+					<input class="time" id="numberK" type="number" name="timek" min="0" max="23" placeholder=" --"
+						   value="{{timek}}" onkeypress='return event.charCode >= 48 && event.charCode <= 57'/>:00
+					<script>
+						document.getElementById('numberK').oninput = function () {
+						  if (this.value.length > 2) this.value = this.value.substr(0, 2);
+						}
+					</script>
+				</p>
+				<p>
+					<label for="cost">Стоимость</label>
+					<br>
+					<input type="text" id="cost" name="cost" value="{{cost}}" readonly/>
+				</p>
+				<p><input type="submit" name="submit_button" value="Рассчитать стоимость"/>
+				<p><input type="hidden" name="submit_button" id="primaryButton" value="Оформить"/>
+			</div>
+
+			<!-- Для передачи значений из одной формы в другую для сохранения ввода -->
+			<input type="hidden" name="date" value="{{date}}">
+			<input type="hidden" name="balance" value="{{balance}}">
+			<input type="hidden" name="cost" value="{{cost}}">
+
+		</form>
+		{% for cat, msg in get_flashed_messages(True) %}
+			<div class="flash {{cat}}">{{msg}}</div>
+		{% endfor %}
+    </main>
+</body>
+</html>

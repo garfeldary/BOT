@@ -1,0 +1,74 @@
+<html>
+<head>
+	<meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<script src="https://telegram.org/js/telegram-web-app.js"></script>
+	<link type="text/css" href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+    <header>
+    </header>
+    <main>
+		<script>
+			let tg = window.Telegram.WebApp;
+			tg.enableClosingConfirmation()
+		</script>
+		<form action="/free_time" method="post" class="form-contact">
+			<p><input type="hidden" id="id" name="id"></p>
+			<div class="text">
+				<p><input class="button_free_time" type="submit" name="submit_button" value="Назад"
+						  style="width: 6em; white-space: pre-line;"/>
+				<label for="selectID">Категория<br>компьютера</label>
+				<br>
+				<select name="category" id="selectID">
+					<option>{{name_category}}</option>
+					{% for m in category %}
+						{% if m!=name_category %}
+							<option>{{m}}</option>
+						{% endif %}
+					{% endfor %}
+				</select>
+				<p>
+					<label for="date">Дата</label>
+					<br>
+					<input type="date" id="date" name="date" value="{{date}}"/>
+				</p>
+				<p><input type="submit" name="submit_button" value="Вывести"/>
+			</div>
+			<div class="free_time">
+				{% set i = namespace(value=0) %}
+				{% for k in time_free %}
+				    {% if i.value == 6 %}
+						<br>
+						{% set i.value = 2 %}
+					{% else %}
+						{% set i.value = i.value + 1 %}
+				    {% endif %}
+					{% if k[:1] == '№'%}
+						<a>{{k}}</a><br><br>
+						{% set i.value = 1 %}
+					{% elif k[5:6] == '+' %}
+						<li style="background: #00FA9A;">{{ k[:-1] }}&nbsp;</li>
+					{% else %}
+						<li style="background: #FF0000;">{{ k[:-1] }}&nbsp;</li>
+					{% endif %}
+				    {% if k[:-1] == '23:00' %}
+						<br><br>
+				    {% endif %}
+				{% endfor %}
+			</div>
+
+			<!-- Для передачи значений из одной формы в другую для сохранения ввода -->
+			<input type="hidden" name="daten" value="{{daten}}">
+			<input type="hidden" name="datek" value="{{datek}}">
+			<input type="hidden" name="timen" value="{{timen}}">
+			<input type="hidden" name="timek" value="{{timek}}">
+			<input type="hidden" name="balance" value="{{balance}}">
+
+		</form>
+		{% for cat, msg in get_flashed_messages(True) %}
+			<div class="flash {{cat}}">{{msg}}</div>
+		{% endfor %}
+    </main>
+</body>
+</html>

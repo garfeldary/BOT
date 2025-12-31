@@ -1,0 +1,46 @@
+body {
+    margin: 1em;
+	background: var(--tg-theme-bg-color);
+	color: var(--tg-theme-text-color);
+}
+.form-contact label {
+         color: var(--tg-theme-text-color);
+}
+.form-contact input[type=submit], textarea {
+         font-size: 16px;
+}
+.flash {padding: 10px;}
+.flash.success {
+         border: 1px solid #21DB56;
+         background: #AEFFC5;
+         color: black;
+}
+.flash.error {
+         border: 1px solid #FF4343;
+         background: #FF9C9C;
+         color: black;
+}
+.free_time {
+    position: absolute;
+    background: var(--tg-theme-bg-color);
+    height: 40%;
+    overflow-x: scroll;
+}
+.button_free_time{
+  position: absolute;
+  display: inline-block;
+  background: var(--tg-theme-bg-color);
+  color: var(--tg-theme-text-color);
+  border-style: none;
+  padding: 7px;
+  text-decoration: none;
+  right: 5%;
+}
+.time{
+  width: 14%;
+}
+.free_time li{
+    display: inline;
+    float: left;
+    color: black;
+}
